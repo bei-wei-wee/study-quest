@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Quest — Turn Study Into Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+  <div class="sparkle-bg" id="sparkleBg"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('landing')">
+        <div class="brand-icon">📖</div>
+        <div>
+          <span class="brand-title">Study Quest</span>
+          <span class="brand-sub">Wizard Academy</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" id="desktopNav">
+        <button class="nav-btn active" data-view="landing" onclick="switchView('landing')">Home</button>
+        <button class="nav-btn" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-view="quests" onclick="switchView('quests')">Daily Quests</button>
+        <button class="nav-btn" data-view="focus" onclick="switchView('focus')">Focus Timer</button>
+        <button class="nav-btn" data-view="calendar" onclick="switchView('calendar')">Calendar</button>
+        <button class="nav-btn" data-view="rewards" onclick="switchView('rewards')">Rewards &amp; Titles</button>
+        <button class="nav-btn" data-view="leaderboard" onclick="switchView('leaderboard')">Leaderboard</button>
+      </nav>
+
+      <div class="player-pill" onclick="switchView('rewards')" title="Click to change Wizard Title">
+        <div class="avatar-circle">🧙‍♂️</div>
+        <div class="pill-info">
+          <div class="pill-name" id="headerWizardName">Wizard Student</div>
+          <div class="pill-title" id="headerEquippedTitle">✨ New Wizard</div>
+        </div>
+        <div class="pill-xp" id="headerXpCoins">1,250 XP</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. LANDING VIEW ==================== -->
+    <section id="view-landing" class="view active">
+      <div class="hero-banner">
+        <div class="hero-crest">🪄</div>
+        <h1 class="hero-title">Study Quest</h1>
+        <p class="hero-tagline">Turn Study Into Adventure</p>
+        <p class="hero-desc">
+          Gamify your university learning journey. Complete daily quests, track your subject mastery,
+          brew focus potions with the Pomodoro timer, and unlock 38 magical Wizard Titles.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-gold" onclick="switchView('dashboard')">✨ Start Your Quest</button>
+          <button class="btn-dark" onclick="openModal('loginModal')">🔐 Wizard Login</button>
+        </div>
+      </div>
+
+      <div class="parchment-band">
+        <h2 class="section-heading">Everything You Need to Level Up Your Studies</h2>
+        <p class="section-sub">Powerful enchanted tools to make studying engaging, organized, and rewarding.</p>
+        <div class="feature-grid">
+          <div class="feature-card" onclick="switchView('dashboard')">
+            <div class="f-icon">📜</div>
+            <h3>Dashboard</h3>
+            <p>Track quests, XP level, streak, and subject progress at a glance.</p>
+          </div>
+          <div class="feature-card" onclick="switchView('calendar')">
+            <div class="f-icon">📅</div>
+            <h3>Calendar</h3>
+            <p>Plan exam schedules, lab deadlines, and custom tasks with ease.</p>
+          </div>
+          <div class="feature-card" onclick="switchView('focus')">
+            <div class="f-icon">⏳</div>
+            <h3>Focus Timer</h3>
+            <p>Stay focused with a 25-minute Pomodoro magic hourglass.</p>
+          </div>
+          <div class="feature-card" onclick="switchView('rewards')">
+            <div class="f-icon">🏆</div>
+            <h3>Rewards &amp; Titles</h3>
+            <p>Spend XP Coins to unlock 38 Wizard Titles across 6 categories.</p>
+          </div>
+          <div class="feature-card" onclick="switchView('leaderboard')">
+            <div class="f-icon">👑</div>
+            <h3>Leaderboard</h3>
+            <p>Compete with fellow wizards in the Great Hall rankings.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-heading light">Loved by Students &amp; Wizards-in-Training</h2>
+      <div class="testimonials-grid">
+        <div class="parchment-card testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Study Quest made revising for midterms actually fun! Unlocking 'Exam Warrior' kept me going."</p>
+          <div class="t-author"><strong>Emma L.</strong> • Computer Science, Year 2</div>
+        </div>
+        <div class="parchment-card testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"The Magic Focus Timer is my favorite. Earning +25 XP per session cured my procrastination."</p>
+          <div class="t-author"><strong>James K.</strong> • Data Science, Year 1</div>
+        </div>
+        <div class="parchment-card testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"I love climbing the leaderboard with my classmates. It feels like Hogwarts for university!"</p>
+          <div class="t-author"><strong>Priya R.</strong> • Software Engineering, Year 1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="view">
+      <div class="parchment-card welcome-card">
+        <div class="welcome-left">
+          <div class="wizard-hat-badge">🧙‍♂️</div>
+          <div>
+            <h2>Welcome back, <span id="dashWizardName">Wizard Student</span>!</h2>
+            <p>Equipped Title: <strong id="dashEquippedTitle" class="gold-ink">New Wizard</strong> • Ready to continue your quest?</p>
+          </div>
+        </div>
+        <button class="btn-gold-sm" onclick="switchView('rewards')">Change Title</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="parchment-card stat-box">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-val" id="dashStreak">7-Day Streak</div>
+          <div class="stat-label">Keep it going!</div>
+        </div>
+        <div class="parchment-card stat-box">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-val" id="dashXpLevel">1,850 / 2,000 XP</div>
+          <div class="stat-label" id="dashLevelText">Level 12 Scholar</div>
+        </div>
+        <div class="parchment-card stat-box">
+          <div class="stat-icon">✅</div>
+          <div class="stat-val" id="dashQuestsCount">2 / 6 Quests</div>
+          <div class="stat-label">Completed Today</div>
+        </div>
+        <div class="parchment-card stat-box">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-val" id="dashFocusHours">12.5h</div>
+          <div class="stat-label">Total Focus Hours</div>
+        </div>
+      </div>
+
+      <div class="parchment-card level-card">
+        <div class="level-header">
+          <h3 id="levelProgressHeading">📜 Level 12 Progress</h3>
+          <span class="badge-pill" id="xpToNextBadge">150 XP to Level 13</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="levelProgressBar" style="width: 75%;"></div>
+        </div>
+        <div class="level-footer">
+          <span id="levelCurrentXp">1,850 XP</span>
+          <span id="levelTargetXp">2,000 XP</span>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="parchment-card">
+          <h3>✨ Weekly Study Hours</h3>
+          <div class="weekly-chart" id="weeklyChart"></div>
+        </div>
+
+        <div class="parchment-card">
+          <div class="card-top-row">
+            <h3>📚 Subject Mastery</h3>
+            <span class="muted-small">Click +5% to log study</span>
+          </div>
+          <div id="subjectProgressList" class="subject-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DAILY QUESTS VIEW ==================== -->
+    <section id="view-quests" class="view">
+      <div class="parchment-card quests-header-card">
+        <div>
+          <h2>⚔️ Daily Study Quests</h2>
+          <p>Complete quests to earn XP Coins and level up your Wizard Rank.</p>
+        </div>
+        <button class="btn-gold" onclick="openModal('questModal')">+ Add New Quest</button>
+      </div>
+
+      <div id="questsList" class="quests-stack"></div>
+    </section>
+
+    <!-- ==================== 4. FOCUS TIMER VIEW ==================== -->
+    <section id="view-focus" class="view">
+      <div class="parchment-card timer-card">
+        <div class="timer-icon">⏳</div>
+        <h2>Enchanted Focus Hourglass</h2>
+        <p>Stay focused without distractions. Complete a session to earn <strong>+25 XP Coins</strong>.</p>
+
+        <div class="preset-row">
+          <button class="preset-btn active" onclick="setTimerPreset(25, this)">25m Pomodoro</button>
+          <button class="preset-btn" onclick="setTimerPreset(45, this)">45m Deep Spellwork</button>
+          <button class="preset-btn" onclick="setTimerPreset(5, this)">5m Short Break</button>
+        </div>
+
+        <div class="timer-ring">
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-status" id="timerStatus">Ready to cast focus spell</div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn-gold" id="startTimerBtn" onclick="toggleTimer()">▶ Start Focus</button>
+          <button class="btn-dark" onclick="resetTimer()">↺ Reset</button>
+          <button class="btn-outline-dark" onclick="completeFocusSession()">✨ Finish &amp; Claim +25 XP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CALENDAR VIEW ==================== -->
+    <section id="view-calendar" class="view">
+      <div class="two-col-grid">
+        <div class="parchment-card">
+          <div class="cal-header">
+            <button class="btn-dark-sm" onclick="changeMonth(-1)">«</button>
+            <h3 id="calendarMonthYear">December 2026</h3>
+            <button class="btn-dark-sm" onclick="changeMonth(1)">»</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="cal-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="parchment-card">
+          <div class="card-top-row">
+            <h3>📅 Upcoming Exams &amp; Tasks</h3>
+            <button class="btn-gold-sm" onclick="openModal('examModal')">+ Add Exam / Task</button>
+          </div>
+          <div id="upcomingEventsList" class="events-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. REWARDS & TITLES VIEW ==================== -->
+    <section id="view-rewards" class="view">
+      <div class="parchment-card rewards-hero">
+        <div>
+          <h2>🏆 Wizard Rewards &amp; Titles</h2>
+          <p>Unlock titles using your earned XP Coins, then equip your favorite title to display across the Academy!</p>
+        </div>
+        <div class="wallet-box">
+          <div class="wallet-coins">🪙 <span id="rewardsWalletCoins">1,250</span> XP Coins</div>
+          <button class="btn-gold-sm" onclick="earnDemoXp()">+250 Demo XP</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="titleCategoryFilters"></div>
+      <div id="titlesContainer"></div>
+    </section>
+
+    <!-- ==================== 7. LEADERBOARD VIEW ==================== -->
+    <section id="view-leaderboard" class="view">
+      <div class="parchment-card leaderboard-banner">
+        <h2>👑 Great Hall Leaderboard</h2>
+        <p>Top scholars ranked by total Wizard XP and daily study streaks.</p>
+      </div>
+
+      <div class="podium-grid" id="podiumGrid"></div>
+      <div class="leaderboard-list" id="leaderboardList"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-bottom-nav">
+    <button class="m-nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">🏠<span>Home</span></button>
+    <button class="m-nav-btn" data-view="quests" onclick="switchView('quests')">📜<span>Quests</span></button>
+    <button class="m-nav-btn" data-view="focus" onclick="switchView('focus')">⏳<span>Focus</span></button>
+    <button class="m-nav-btn" data-view="calendar" onclick="switchView('calendar')">📅<span>Calendar</span></button>
+    <button class="m-nav-btn" data-view="rewards" onclick="switchView('rewards')">🏆<span>Rewards</span></button>
+    <button class="m-nav-btn" data-view="leaderboard" onclick="switchView('leaderboard')">👑<span>Ranks</span></button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="parchment-card modal-box">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-crest">🧙‍♂️</div>
+      <h3>Welcome Back, Wizard!</h3>
+      <p>Enter your wizard name &amp; house to personalize your quest.</p>
+      <form onsubmit="handleWizardLogin(event)">
+        <label>Wizard Name</label>
+        <input type="text" id="loginNameInput" placeholder="e.g., Bisma" required />
+        <label>Hogwarts House</label>
+        <select id="loginHouseInput">
+          <option value="Ravenclaw">Ravenclaw (Wisdom &amp; Wit)</option>
+          <option value="Gryffindor">Gryffindor (Courage &amp; Nerve)</option>
+          <option value="Hufflepuff">Hufflepuff (Hard Work &amp; Dedication)</option>
+          <option value="Slytherin">Slytherin (Ambition &amp; Cunning)</option>
+        </select>
+        <button type="submit" class="btn-gold full-width">✨ Enter Study Quest</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Quest Modal -->
+  <div class="modal-backdrop" id="questModal">
+    <div class="parchment-card modal-box">
+      <button class="modal-close" onclick="closeModal('questModal')">✕</button>
+      <h3>⚔️ Create New Study Quest</h3>
+      <form onsubmit="handleAddQuest(event)">
+        <label>Subject / Category</label>
+        <input type="text" id="questSubjectInput" placeholder="e.g., Programming Fundamentals" required />
+        <label>Quest Objective</label>
+        <input type="text" id="questTaskInput" placeholder="e.g., Complete C++ array exercises" required />
+        <label>XP Reward</label>
+        <select id="questXpInput">
+          <option value="30">+30 XP (Quick Scroll)</option>
+          <option value="45" selected>+45 XP (Standard Quest)</option>
+          <option value="60">+60 XP (Boss Revision)</option>
+        </select>
+        <button type="submit" class="btn-gold full-width">Add Quest</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Exam/Task Modal -->
+  <div class="modal-backdrop" id="examModal">
+    <div class="parchment-card modal-box">
+      <button class="modal-close" onclick="closeModal('examModal')">✕</button>
+      <h3>📅 Add Exam or Study Task</h3>
+      <form onsubmit="handleAddEvent(event)">
+        <label>Type</label>
+        <select id="eventTypeInput">
+          <option value="EXAM">Exam</option>
+          <option value="TASK">Personal Task</option>
+        </select>
+        <label>Title / Subject</label>
+        <input type="text" id="eventTitleInput" placeholder="e.g., Programming Midterm" required />
+        <label>Date</label>
+        <input type="date" id="eventDateInput" required />
+        <label>Room / Notes</label>
+        <input type="text" id="eventNoteInput" placeholder="e.g., Lab 3 • 90 min" />
+        <button type="submit" class="btn-gold full-width">Save to Calendar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script2.js"></script>
+</body>
+</html>
